@@ -1,7 +1,7 @@
 services:
   # ==================== Nginx ====================
   nginx:
-    image: nginx:alpine
+    image: nginx:1.31.11-alpine
     container_name: crm-nginx
     restart: unless-stopped
     ports:

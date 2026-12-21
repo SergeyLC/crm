@@ -150,6 +150,7 @@ echo "${DEPLOY_GITHUB_TOKEN}" | docker login ghcr.io -u "${DEPLOY_GITHUB_ACTOR}"
 echo "Pulling Docker images..."
 docker pull "ghcr.io/${REPO_LOWER}/backend:${DEPLOY_IMAGE_TAG}"
 docker pull "ghcr.io/${REPO_LOWER}/frontend:${DEPLOY_IMAGE_TAG}"
+docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" pull nginx
 
 echo "Ensuring full stack is up..."
 docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" up -d --remove-orphans
